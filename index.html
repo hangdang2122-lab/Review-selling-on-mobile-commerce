@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 3: Selling on the Web & M-Commerce — Online Exam</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        /* Strict selection block during active exam */
+        .exam-locked {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @keyframes pulseAlert {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.015); }
+        }
+        .modal-alert-pulse {
+            animation: pulseAlert 0.45s ease-in-out 2;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff !important;
+            }
+            .print-clean {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- =========================================================================
+         SCREEN 1: STUDENT REGISTRATION & ACADEMIC INTEGRITY RULES
+    ========================================================================== -->
+    <section id="screen-register" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+        <div class="max-w-2xl w-full bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+            <!-- Header Banner -->
+            <div class="bg-gradient-to-br from-slate-900 via-indigo-900 to-indigo-800 px-6 py-8 sm:px-10 text-white">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-bold uppercase tracking-wider mb-3">
+                    <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                    Proctored University Assessment
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+                    Chapter 3: Selling on the Web & M-Commerce — Online Exam
+                </h1>
+                <p class="mt-2 text-indigo-200 text-sm sm:text-base">
+                    30 Multiple-Choice Questions • Duration: 30 Minutes • Auto-Proctored Mode
+                </p>
+            </div>
+
+            <!-- Body Content -->
+            <div class="p-6 sm:p-10 space-y-6">
+                <!-- Anti-Cheating Warning Banner -->
+                <div class="bg-rose-50 border-l-4 border-rose-600 rounded-r-xl p-4 sm:p-5">
+                    <div class="flex items-start gap-3">
+                        <svg class="w-6 h-6 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                        <div>
+                            <h2 class="text-sm font-extrabold text-rose-900 uppercase tracking-wide">
+                                Anti-Cheating Monitoring Active / Quy Định Chống Gian Lận
+                            </h2>
+                            <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-rose-800 list-disc pl-4">
+                                <li><strong>Tab & Window Tracking:</strong> Switching browser tabs, minimizing the window, or opening external apps (Google, ChatGPT, notes) is immediately detected with an audible alarm and logged with exact timestamps.</li>
+                                <li><strong>3-Strike Auto-Submit:</strong> Accumulating <strong>3 violations</strong> will automatically terminate and submit your exam, flagging your report as <em>"FLAGGED FOR ACADEMIC INTEGRITY VIOLATION"</em>.</li>
+                                <li><strong>Copy & Shortcut Lock:</strong> Text selection, right-click context menus, copy/paste (<code class="bg-rose-100 px-1 rounded">Ctrl+C/V</code>), view source (<code class="bg-rose-100 px-1 rounded">Ctrl+U</code>), and DevTools (<code class="bg-rose-100 px-1 rounded">F12</code>) are blocked.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registration Form -->
+                <form id="registration-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="input-fullname" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                Student Full Name / Họ và Tên <span class="text-rose-600">*</span>
+                            </label>
+                            <input type="text" id="input-fullname" required placeholder="e.g., Tran Minh Khoa"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 outline-none transition text-slate-900 placeholder:text-slate-400">
+                        </div>
+                        <div>
+                            <label for="input-studentid" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                Student ID / Mã Số Sinh Viên <span class="text-rose-600">*</span>
+                            </label>
+                            <input type="text" id="input-studentid" required placeholder="e.g., 2254030198"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 outline-none transition text-slate-900 placeholder:text-slate-400">
+                        </div>
+                    </div>
+
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100/70 transition">
+                        <input type="checkbox" id="input-agree" required class="mt-1 w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500">
+                        <span class="text-xs sm:text-sm text-slate-700">
+                            I confirm my identity above and agree to complete this assessment independently without switching tabs or using external assistance.
+                        </span>
+                    </label>
+
+                    <div id="reg-error" class="hidden text-sm text-rose-700 font-semibold bg-rose-50 border border-rose-200 rounded-xl px-4 py-2.5">
+                        Please fill in your Full Name, Student ID, and check the integrity agreement box.
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-base shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Start Proctored Exam / Bắt Đầu Làm Bài</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SCREEN 2: ACTIVE PROCTORED EXAM
+    ========================================================================== -->
+    <section id="screen-exam" class="hidden flex-1 flex flex-col exam-locked">
+        <!-- Sticky Telemetry Header -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <!-- Student Identity -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-900 text-white font-extrabold flex items-center justify-center text-xs tracking-wider shrink-0">
+                            CH.3
+                        </div>
+                        <div>
+                            <p id="hud-name" class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Student Name</p>
+                            <p id="hud-id" class="text-xs text-slate-500 font-medium">ID: ---</p>
+                        </div>
+                    </div>
+
+                    <!-- Live Proctoring & Timer Controls -->
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                        <!-- Violation Counter Badge -->
+                        <div id="hud-violation-badge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-bold transition-colors">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                            <span>Violations: <span id="hud-violation-count">0</span> / 3</span>
+                        </div>
+
+                        <!-- Countdown Timer -->
+                        <div id="hud-timer-badge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 text-xs sm:text-sm font-mono font-bold">
+                            <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span id="hud-timer">30:00</span>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="button" id="btn-trigger-submit"
+                            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                            Submit Exam / Nộp Bài
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="mt-3 flex items-center gap-3">
+                    <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="hud-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <span id="hud-progress-text" class="text-xs font-bold text-slate-600 shrink-0">0 / 30 Answered</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Questions & Navigator Grid -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left Column: Question Cards -->
+            <div id="questions-list" class="lg:col-span-8 space-y-5">
+                <!-- Dynamically rendered question cards -->
+            </div>
+
+            <!-- Right Column: Sticky Navigator & Live Monitor -->
+            <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Question Navigator</h2>
+                        <span class="text-xs text-slate-500">Tap number to jump</span>
+                    </div>
+                    <div id="navigator-grid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-2">
+                        <!-- Dynamically rendered question buttons -->
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Answered
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Unanswered
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Live Proctoring Status Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+                    <h3 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Live Proctoring Status</h3>
+                    <div id="proctor-live-box" class="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping mt-1 shrink-0"></span>
+                        <span>Window focus locked & verified. Leaving this tab or opening Google/ChatGPT will immediately record a violation.</span>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </section>
+
+    <!-- =========================================================================
+         SCREEN 3: GRADING, AUDIT LOG & DETAILED ANSWER REVIEW
+    ========================================================================== -->
+    <section id="screen-result" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+        <!-- Official Score & Integrity Card -->
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden print-clean">
+            <div id="res-header-banner" class="px-6 py-6 sm:px-8 bg-indigo-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-200">Official Exam Result & Proctoring Audit</span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold mt-1">Chapter 3: Selling on the Web & M-Commerce</h1>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                    <button type="button" id="btn-copy-report"
+                        class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                        </svg>
+                        <span id="copy-btn-label">Copy Result Report</span>
+                    </button>
+                    <button type="button" onclick="window.print()"
+                        class="px-4 py-2.5 rounded-xl bg-white text-indigo-950 hover:bg-indigo-50 text-xs sm:text-sm font-bold shadow transition flex items-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                        <span>Print / Save as PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <!-- 4 Key Metric Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-xs font-bold text-slate-500 uppercase">Candidate</p>
+                        <p id="res-name" class="text-base font-extrabold text-slate-900 mt-1 truncate">---</p>
+                        <p id="res-id" class="text-xs font-medium text-slate-600 mt-0.5">Student ID: ---</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
+                        <p class="text-xs font-bold text-indigo-600 uppercase">Score & Grade</p>
+                        <div class="flex items-baseline gap-2 mt-1">
+                            <span id="res-raw-score" class="text-2xl font-extrabold text-indigo-950">0 / 30</span>
+                            <span id="res-percent" class="text-sm font-bold text-indigo-700">(0%)</span>
+                        </div>
+                        <p id="res-ten-scale" class="text-xs font-semibold text-indigo-700 mt-0.5">10-Point Scale: 0.00 / 10</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-xs font-bold text-slate-500 uppercase">Duration & Status</p>
+                        <p id="res-duration" class="text-base font-extrabold text-slate-900 mt-1">00m 00s</p>
+                        <p id="res-reason" class="text-xs font-medium text-slate-600 mt-0.5">Submitted Manually</p>
+                    </div>
+
+                    <div id="res-integrity-box" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                        <p class="text-xs font-bold text-emerald-700 uppercase">Integrity Status</p>
+                        <p id="res-integrity-badge" class="text-sm font-extrabold text-emerald-900 mt-1">CLEAN</p>
+                        <p id="res-violation-count" class="text-xs font-medium text-emerald-700 mt-0.5">0 violations recorded</p>
+                    </div>
+                </div>
+
+                <!-- Violation Audit Log Table -->
+                <div class="rounded-xl border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-100 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+                        <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 uppercase tracking-wide">
+                            Proctoring Violation Audit Log / Nhật Ký Giám Sát
+                        </h3>
+                        <span id="audit-badge-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">0 Events</span>
+                    </div>
+                    <div id="audit-empty-state" class="p-4 text-xs sm:text-sm text-emerald-700 bg-emerald-50/50 font-medium">
+                        No tab switches, window focus losses, or external app switches detected during this session.
+                    </div>
+                    <div id="audit-table-wrapper" class="hidden overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-rose-50 text-rose-900 border-b border-rose-200">
+                                    <th class="py-2.5 px-4 font-bold">Strike #</th>
+                                    <th class="py-2.5 px-4 font-bold">Exact Timestamp</th>
+                                    <th class="py-2.5 px-4 font-bold">Detected Event Type</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-table-body" class="divide-y divide-rose-100 text-rose-950 font-mono">
+                                <!-- Audit rows inserted dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Question-by-Question Review -->
+        <div class="space-y-4">
+            <h2 class="text-lg font-extrabold text-slate-900 px-1">Question-by-Question Review & Explanations</h2>
+            <div id="review-list" class="space-y-4">
+                <!-- Detailed review cards inserted dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         MODALS & TOAST ALERTS
+    ========================================================================== -->
+    <!-- Prominent Red Anti-Cheating Modal -->
+    <div id="modal-violation" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-white rounded-2xl shadow-2xl border-2 border-rose-600 overflow-hidden modal-alert-pulse">
+            <div class="bg-rose-600 px-6 py-4 text-white flex items-center gap-3">
+                <svg class="w-8 h-8 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+                <div>
+                    <h3 class="text-lg font-extrabold tracking-tight">ACADEMIC INTEGRITY ALERT!</h3>
+                    <p class="text-xs text-rose-100">Phát hiện rời khỏi tab làm bài thi</p>
+                </div>
+            </div>
+            <div class="p-6 space-y-4">
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    You switched tabs, minimized the browser, or interacted with an external application. This violation has been permanently logged with a timestamp.
+                </p>
+                <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs font-bold text-rose-900">
+                        <span>VIOLATION STRIKE COUNT:</span>
+                        <span id="modal-violation-count" class="text-base font-extrabold text-rose-600">1 / 3</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-rose-700">
+                        <span>Recorded Timestamp:</span>
+                        <span id="modal-violation-time" class="font-mono font-semibold">--:--:--</span>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500">
+                    <strong>Warning:</strong> Upon reaching <strong>3 violations</strong>, your exam will immediately lock and auto-submit as <em>FLAGGED</em>.
+                </p>
+                <button type="button" id="btn-dismiss-violation"
+                    class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow transition cursor-pointer">
+                    Acknowledge & Return to Exam
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Confirmation Modal -->
+    <div id="modal-confirm-submit" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="p-6 space-y-4">
+                <h3 class="text-lg font-extrabold text-slate-900">Confirm Exam Submission?</h3>
+                <p id="modal-submit-info" class="text-sm text-slate-600">
+                    You have answered 0 out of 30 questions. Once submitted, you cannot modify your responses.
+                </p>
+                <div class="flex items-center gap-3 pt-2">
+                    <button type="button" id="btn-cancel-submit"
+                        class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer">
+                        Keep Reviewing
+                    </button>
+                    <button type="button" id="btn-final-submit"
+                        class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition cursor-pointer">
+                        Submit Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast for Blocked Copy/Shortcuts -->
+    <div id="toast-blocked" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span id="toast-blocked-text">Copy/Paste and developer shortcuts are disabled during the exam.</span>
+    </div>
+
+    <!-- =========================================================================
+         JAVASCRIPT APPLICATION LOGIC & QUESTION BANK
+    ========================================================================== -->
+    <script>
+        /**
+         * 30 Multiple-Choice Questions strictly covering Chapter 3 topics:
+         * - Q1-Q3: Walmart Website Redesign Case Study
+         * - Q4-Q7: Drivers for Consumption Patterns & Lifestyles
+         * - Q8-Q12: Revenue Models (Netflix vs Dropbox) & Revenue Strategy Issues
+         * - Q13-Q17: SWOT Analysis & Website Development Cost Ranges
+         * - Q18-Q23: Effective Business Presence Online & 8 Successful M-Commerce Site Design Factors
+         * - Q24-Q27: Personalization vs Customization, Cookies & Information Policy Set
+         * - Q28-Q30: Planning & Building a Mobile Presence & Nature of Web Communication
+         * (Explicitly excluding System Analysis, Systems Design, Building the System, Application Servers, and Merchant Server Software)
+         */
+        const QUESTION_BANK = [
+            // --- Q1-Q3: Walmart Website Redesign Case Study ---
+            {
+                id: 1,
+                topic: "Walmart Case Study",
+                question: "Why is Walmart considered an underdog in the m-commerce and online retail arena compared to Amazon?",
+                options: [
+                    "Amazon established a massive first-mover advantage and dominance in digital retail infrastructure while Walmart historically relied on brick-and-mortar stores",
+                    "Walmart does not operate any mobile website or smartphone shopping application",
+                    "Walmart exclusively sells industrial manufacturing equipment rather than consumer goods",
+                    "Walmart prohibits customers from using credit cards on its online store"
+                ],
+                correctIndex: 0,
+                explanation: "Walmart was traditionally a physical retail giant playing catch-up against Amazon's dominant early lead in e-commerce and m-commerce."
+            },
+            {
+                id: 2,
+                topic: "Walmart Case Study",
+                question: "What was Walmart’s primary objective in redesigning its website to compete with Amazon?",
+                options: [
+                    "Going upscale in its design and user experience to attract higher-income shoppers and challenge Amazon",
+                    "Shutting down all physical Walmart supercenters across North America",
+                    "Transitioning from selling retail merchandise to operating solely as a paid news subscription portal",
+                    "Removing all product photos to make the website text-only"
+                ],
+                correctIndex: 0,
+                explanation: "As highlighted in the case title 'Walmart Website Redesign: Going Upscale in Its Fight to Compete with Amazon,' Walmart redesigned its site to look more upscale and modern."
+            },
+            {
+                id: 3,
+                topic: "Walmart Case Study",
+                question: "How did the COVID-19 pandemic impact Walmart’s e-commerce and m-commerce performance?",
+                options: [
+                    "It drove a massive surge in online grocery and retail orders, accelerating Walmart's omnichannel pickup and delivery growth",
+                    "It permanently closed Walmart's online operations due to lack of customer interest",
+                    "It forced Walmart to abandon mobile commerce and return exclusively to mail-order catalogs",
+                    "It had no measurable effect on Walmart's digital sales volume"
+                ],
+                correctIndex: 0,
+                explanation: "The COVID-19 pandemic significantly boosted Walmart's e-commerce sales as consumers shifted heavily toward online ordering, curbside pickup, and home delivery."
+            },
+
+            // --- Q4-Q7: Drivers for Consumption Patterns and Lifestyles ---
+            {
+                id: 4,
+                topic: "Consumption Drivers",
+                question: "Which of the following is NOT one of the six key drivers for consumption patterns and lifestyles?",
+                options: [
+                    "Biographical",
+                    "Economic",
+                    "Technological",
+                    "Psychological"
+                ],
+                correctIndex: 0,
+                explanation: "The six drivers in the framework are Economic, Technological, Social, Cultural & Historical, Political, and Psychological. 'Biographical' is not one of them."
+            },
+            {
+                id: 5,
+                topic: "Consumption Drivers",
+                question: "Under the 'Economic' driver for consumption patterns and lifestyles, which set of factors influences consumer behavior?",
+                options: [
+                    "Growth & competition, productivity & incomes increase, reduction of prices, marketing & advertising, and utility maximisation",
+                    "Religion, historical trends, and cultural differences",
+                    "Emotions & desires, sense of control, and identity construction",
+                    "Consumer protection laws, health and safety regulations, and environmental demands"
+                ],
+                correctIndex: 0,
+                explanation: "Economic drivers include growth & competition, rising productivity/incomes, price reductions, marketing & advertising, and utility maximisation."
+            },
+            {
+                id: 6,
+                topic: "Consumption Drivers",
+                question: "Institutions & values, family & friends, education, social class, meaning & symbolism, and fashion & tastes belong to which consumption driver?",
+                options: [
+                    "Social",
+                    "Technological",
+                    "Political",
+                    "Economic"
+                ],
+                correctIndex: 0,
+                explanation: "Social drivers encompass interpersonal and societal influences such as family & friends, social class, education, institutions & values, and fashion & tastes."
+            },
+            {
+                id: 7,
+                topic: "Consumption Drivers",
+                question: "Which driver category includes 'Emotions & Desires', 'Sense of control', 'Decision-making', 'Identity construction', and 'Needs'?",
+                options: [
+                    "Psychological",
+                    "Cultural & Historical",
+                    "Political",
+                    "Technological"
+                ],
+                correctIndex: 0,
+                explanation: "Psychological drivers focus on internal consumer processes including emotions, desires, needs, decision-making, sense of control, and identity construction."
+            },
+
+            // --- Q8-Q12: Revenue Models & Revenue Strategy Issues ---
+            {
+                id: 8,
+                topic: "Revenue Models",
+                question: "Which revenue model involves selling physical or digital goods directly to consumers through an online product catalog?",
+                options: [
+                    "Web catalog revenue model",
+                    "Fee for content revenue model",
+                    "Advertising as a revenue model element",
+                    "Fee for transaction revenue model"
+                ],
+                correctIndex: 0,
+                explanation: "The Web catalog revenue model generates revenue by displaying and selling products directly through an online catalog."
+            },
+            {
+                id: 9,
+                topic: "Revenue Models",
+                question: "How does the 'Free for many, fee for a few' (freemium) revenue model generate income?",
+                options: [
+                    "Basic services are offered free to a large user base while a smaller percentage of users pay for premium upgrades and extra features",
+                    "Every visitor is charged a mandatory entrance fee before viewing the homepage",
+                    "The company earns commissions exclusively by auctioning used industrial machinery",
+                    "Users are paid cash rewards every time they watch a promotional video"
+                ],
+                correctIndex: 0,
+                explanation: "In a 'free for many, fee for a few' model, most users access a basic tier for free, while paying subscribers fund the business for advanced features."
+            },
+            {
+                id: 10,
+                topic: "Revenue Models",
+                question: "Based on the Chapter 3 comparison between Netflix and Dropbox, how do their mobile app revenue models differ?",
+                options: [
+                    "Netflix uses a paid subscription model for streaming content, whereas Dropbox uses a 'free for many, fee for a few' (freemium) cloud storage model",
+                    "Netflix relies entirely on third-party banner ads, whereas Dropbox charges per individual file download",
+                    "Netflix sells physical DVD catalogs only, whereas Dropbox is completely free with no paid plans",
+                    "Both companies use identical fee-for-transaction brokerage models"
+                ],
+                correctIndex: 0,
+                explanation: "Netflix operates primarily on recurring paid subscriptions, while Dropbox offers free basic cloud storage to millions and charges a smaller subset for larger storage/business plans."
+            },
+            {
+                id: 11,
+                topic: "Revenue Strategy Issues",
+                question: "Which revenue strategy issue occurs when a firm's direct online sales undercut or compete with its established physical retail partners?",
+                options: [
+                    "Channel Conflict / Cannibalization",
+                    "Overstock Sales Strategies",
+                    "Strategic Alliances",
+                    "Redundant Navigation"
+                ],
+                correctIndex: 0,
+                explanation: "Channel conflict (or cannibalization) happens when a company's online sales channel takes sales away from its traditional physical stores or distributor network."
+            },
+            {
+                id: 12,
+                topic: "Revenue Strategy Issues",
+                question: "Which of the following is one of the four key 'Revenue Strategy Issues for Online Business' covered in Chapter 3?",
+                options: [
+                    "Luxury goods strategic",
+                    "Multi-browser functionality",
+                    "Touch-screen interface constraints",
+                    "Accessibility compliance rules"
+                ],
+                correctIndex: 0,
+                explanation: "The four revenue strategy issues for online business are: Channel Conflict/Cannibalization, Strategic Alliances, Luxury goods strategic, and Overstock Sales Strategies."
+            },
+
+            // --- Q13-Q17: SWOT Analysis & Website Development Costs ---
+            {
+                id: 13,
+                topic: "SWOT Analysis",
+                question: "In the SWOT analysis framework (Figure 1), which of the following is categorized as a 'Strength'?",
+                options: [
+                    "Unique approach, easy navigation, better personalization, and superior social strategy",
+                    "Limited financial resources and no prior online experience",
+                    "Approach could be copied by competitors and low market entry costs",
+                    "Potential to capture a significant share of an unmet market"
+                ],
+                correctIndex: 0,
+                explanation: "Strengths are internal advantages such as a unique approach, easy navigation, better personalization, growing customer base, and superior social strategy."
+            },
+            {
+                id: 14,
+                topic: "SWOT Analysis",
+                question: "In a SWOT analysis, 'Limited financial resources', 'No existing user base', and 'No Web design expertise' are classified under:",
+                options: [
+                    "Weaknesses",
+                    "Strengths",
+                    "Opportunities",
+                    "Threats"
+                ],
+                correctIndex: 0,
+                explanation: "Internal limitations such as limited capital, lack of online experience, no existing user base, and lack of design expertise are Weaknesses."
+            },
+            {
+                id: 15,
+                topic: "SWOT Analysis",
+                question: "Which of the following represents a 'Threat' in the e-commerce SWOT analysis framework?",
+                options: [
+                    "Rapid pace of technological development and low market entry costs for rivals",
+                    "Ability to address a large market with unmet needs",
+                    "High-value market segment focus",
+                    "Potential to develop related websites"
+                ],
+                correctIndex: 0,
+                explanation: "Threats are external risks, including competitors copying your approach, advertisers hesitating to try a new site, rapid tech changes, and low entry barriers."
+            },
+            {
+                id: 16,
+                topic: "Website Cost Estimates",
+                question: "According to the Chapter 3 cost guidelines, how much does building a 'Simple website' typically cost?",
+                options: [
+                    "Up to $5,000",
+                    "$25,000 to $50,000",
+                    "$100,000+ to millions",
+                    "Exactly $75,000"
+                ],
+                correctIndex: 0,
+                explanation: "The presentation estimates: Simple website = up to $5,000; Small startup = $25,000 to $50,000; Large corporate website = $100,000+ to millions."
+            },
+            {
+                id: 17,
+                topic: "Website Cost Estimates",
+                question: "What is the estimated cost range for developing a 'Small startup' e-commerce presence?",
+                options: [
+                    "$25,000 to $50,000",
+                    "Up to $5,000",
+                    "$100,000+ to millions",
+                    "Under $500"
+                ],
+                correctIndex: 0,
+                explanation: "A small startup website typically requires an investment between $25,000 and $50,000."
+            },
+
+            // --- Q18-Q23: Effective Business Presence Online & 8 Successful Site Design Factors ---
+            {
+                id: 18,
+                topic: "Effective Business Presence",
+                question: "To achieve the online business presence objective of 'Attracting visitors to the website', which strategy is recommended?",
+                options: [
+                    "Include links to the website (or specific pages) in marketing emails",
+                    "Avoid mentioning the website address in any marketing communications",
+                    "Remove all product descriptions and comparison tools",
+                    "Use unlabeled hyperlinks so visitors have to guess where they lead"
+                ],
+                correctIndex: 0,
+                explanation: "Including direct links to the website or specific landing pages inside marketing emails effectively attracts visitors."
+            },
+            {
+                id: 19,
+                topic: "Effective Business Presence",
+                question: "Which strategy accomplishes the objective of 'Making the site interesting enough that visitors stay and explore'?",
+                options: [
+                    "Providing product reviews, comparison features, and advice on how to use a product or service",
+                    "Forcing visitors to watch unskippable 5-minute ads before browsing",
+                    "Keeping site content static and never updating product information",
+                    "Removing all established company logos and slogans"
+                ],
+                correctIndex: 0,
+                explanation: "Interactive value-adds like product reviews, comparison features, and usage advice keep visitors engaged and exploring."
+            },
+            {
+                id: 20,
+                topic: "Effective Business Presence",
+                question: "How can an organization best achieve the objective of 'Building a trusting relationship with visitors'?",
+                options: [
+                    "Ensuring the validity and objectivity of information presented on the site",
+                    "Hiding contact details and deleting customer reviews",
+                    "Using flashy, distracting background animations on checkout pages",
+                    "Requiring users to click through ten pages to find basic product info"
+                ],
+                correctIndex: 0,
+                explanation: "Trust is built by ensuring that information presented on the site is valid, accurate, and objective."
+            },
+            {
+                id: 21,
+                topic: "8 Site Design Factors",
+                question: "In Table 2 ('The Eight Most Important Factors in Successful M-Commerce Site Design'), what does 'Redundant navigation' mean?",
+                options: [
+                    "Providing alternative navigation pathways to the same content",
+                    "Creating broken links that lead back to the homepage",
+                    "Eliminating all navigation menus on mobile screens",
+                    "Forcing visitors to use only one specific web browser"
+                ],
+                correctIndex: 0,
+                explanation: "Redundant navigation provides multiple intuitive ways (e.g., top menu, footer links, breadcrumbs) to reach the same content."
+            },
+            {
+                id: 22,
+                topic: "8 Site Design Factors",
+                question: "Which of the eight successful m-commerce site design factors is defined as 'One or two clicks to purchase'?",
+                options: [
+                    "Ease of purchase",
+                    "Multi-browser functionality",
+                    "Legible text",
+                    "Simple graphics"
+                ],
+                correctIndex: 0,
+                explanation: "'Ease of purchase' minimizes friction at checkout by enabling customers to complete a purchase in just one or two clicks."
+            },
+            {
+                id: 23,
+                topic: "8 Site Design Factors",
+                question: "What does the 'Simple graphics' factor recommend for successful m-commerce site design?",
+                options: [
+                    "Avoiding distracting, obnoxious graphics and sounds that the user cannot control",
+                    "Using complex, high-contrast patterned backgrounds behind small text",
+                    "Auto-playing loud background music on every product page",
+                    "Replacing all written product specifications with animated GIFs"
+                ],
+                correctIndex: 0,
+                explanation: "'Simple graphics' advises avoiding distracting or obnoxious graphics and uncontrollable sounds that frustrate users."
+            },
+
+            // --- Q24-Q27: Personalization, Customization & Information Policy Set ---
+            {
+                id: 24,
+                topic: "Personalization & Customization",
+                question: "What is the core distinction between 'Personalization' and 'Customization' in m-commerce?",
+                options: [
+                    "Personalization treats users based on personal qualities and prior site history, whereas customization changes the product to better fit customer needs",
+                    "Personalization is exclusively offline, whereas customization only happens in physical retail stores",
+                    "Customization uses browser cookies automatically, whereas personalization never collects user data",
+                    "There is no difference; both terms refer strictly to website font sizes"
+                ],
+                correctIndex: 0,
+                explanation: "Personalization tailors the site experience based on user profile/history, while customization adapts the product or product recommendations to fit the user's needs."
+            },
+            {
+                id: 25,
+                topic: "Personalization & Customization",
+                question: "What is a basic technical method used on websites to achieve personalization, and what does m-commerce customization focus on?",
+                options: [
+                    "Cookies are a basic method for personalization; m-commerce customization focuses on generating personalized product recommendations",
+                    "Firewalls achieve personalization; customization focuses on slowing down server response times",
+                    "Printed flyers achieve personalization; customization focuses on removing all search filters",
+                    "Domain registrars achieve personalization; customization focuses on hiding product prices"
+                ],
+                correctIndex: 0,
+                explanation: "Cookies serve as a foundational tool for website personalization, while m-commerce customization focuses on generating personalized product recommendations."
+            },
+            {
+                id: 26,
+                topic: "Information Policy Set",
+                question: "In the Information Policy Set, what is a 'Privacy policy'?",
+                options: [
+                    "A set of public statements declaring how a site will treat customers’ personal information that is gathered by the site",
+                    "A list of design rules ensuring users with visual impairments can navigate the site",
+                    "A confidential internal document listing employee salaries",
+                    "A pricing agreement between mobile carriers and smartphone manufacturers"
+                ],
+                correctIndex: 0,
+                explanation: "A privacy policy publicly declares how an organization collects, uses, protects, and treats customer personal data."
+            },
+            {
+                id: 27,
+                topic: "Information Policy Set",
+                question: "What is the purpose of 'Accessibility rules' within a website's Information Policy Set?",
+                options: [
+                    "A set of design objectives that ensure users with disabilities can effectively access the site",
+                    "Security rules that block international visitors from viewing product catalogs",
+                    "Marketing guidelines for sending promotional SMS messages at midnight",
+                    "Discount rules that lower prices for repeat customers"
+                ],
+                correctIndex: 0,
+                explanation: "Accessibility rules establish design objectives (such as screen-reader compatibility and legible contrast) so users with disabilities can effectively use the site."
+            },
+
+            // --- Q28-Q30: Mobile Presence & Nature of Communication on the Web ---
+            {
+                id: 28,
+                topic: "Mobile Presence",
+                question: "When planning a mobile presence, what is a distinct advantage of a 'Native app' over a 'Mobile website or mobile Web app'?",
+                options: [
+                    "A native app can directly use device hardware (e.g., camera, GPS) and is available offline",
+                    "A native app is always much less expensive to build than a mobile website",
+                    "A native app requires zero installation from an app store",
+                    "A native app cannot access any smartphone operating system capabilities"
+                ],
+                correctIndex: 0,
+                explanation: "While mobile websites/Web apps are less expensive, native apps offer deeper hardware integration and offline availability."
+            },
+            {
+                id: 29,
+                topic: "Mobile Presence",
+                question: "According to Table 2 ('Unique Features That Must Be Taken Into Account When Designing a Mobile Presence'), why is the mobile 'Interface' unique?",
+                options: [
+                    "Touch-screen technology introduces new interaction routines different from mouse and keyboard, making mobile a poor data entry tool but a good navigational tool",
+                    "Mobile phones rely exclusively on wired external mechanical keyboards for navigation",
+                    "Mobile displays are much larger than desktop monitors and never suffer from sunlight glare",
+                    "Mobile platforms always have faster network bandwidth than fiber-optic desktop connections"
+                ],
+                correctIndex: 0,
+                explanation: "Touch-screen interfaces replace mouse/keyboard routines—making smartphones less ideal for heavy data entry, yet great for touch navigation."
+            },
+            {
+                id: 30,
+                topic: "Nature of Web Communication",
+                question: "In Figure 3-8 ('Business communication modes'), how is communication on 'The Web' characterized compared to Mass Media and Personal Contact?",
+                options: [
+                    "The Web supports many-to-one and many-to-many communication, whereas Mass Media is one-to-many and Personal Contact is one-to-one",
+                    "The Web is strictly one-to-many broadcasting with zero customer feedback",
+                    "The Web is exclusively one-to-one face-to-face communication",
+                    "Mass Media is many-to-many, whereas The Web is one-to-none"
+                ],
+                correctIndex: 0,
+                explanation: "Mass media operates one-to-many, personal contact operates one-to-one, and the Web uniquely enables both many-to-one and many-to-many interactive communication."
+            }
+        ];
+
+        // =========================================================================
+        // APPLICATION STATE
+        // =========================================================================
+        const EXAM_DURATION_SECONDS = 30 * 60; // 30 minutes
+        const MAX_VIOLATIONS = 3;
+
+        let state = {
+            studentName: "",
+            studentId: "",
+            examActive: false,
+            examFinished: false,
+            questions: [], // Shuffled questions with shuffled options
+            answers: {},   // Map: questionIndex -> selectedOptionIndex
+            violations: [], // Array of { strike, timestamp, reason }
+            remainingSeconds: EXAM_DURATION_SECONDS,
+            startTimeMs: null,
+            timerInterval: null,
+            lastViolationTimestampMs: 0
+        };
+
+        // =========================================================================
+        // UTILITY FUNCTIONS (SHUFFLE, AUDIO ALARM, FORMATTING)
+        // =========================================================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function prepareExamQuestions() {
+            // Shuffle question order AND shuffle options within each question while tracking the right answer
+            const shuffledQs = shuffleArray(QUESTION_BANK);
+            return shuffledQs.map((q, idx) => {
+                const optionObjects = q.options.map((text, optIdx) => ({
+                    text,
+                    isCorrect: optIdx === q.correctIndex
+                }));
+                const shuffledOptions = shuffleArray(optionObjects);
+                const newCorrectIndex = shuffledOptions.findIndex(o => o.isCorrect);
+                return {
+                    displayNumber: idx + 1,
+                    originalId: q.id,
+                    topic: q.topic,
+                    question: q.question,
+                    options: shuffledOptions.map(o => o.text),
+                    correctIndex: newCorrectIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        // Synthesize warning beep using Web Audio API (zero external sound URLs)
+        function playWarningBeep() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(660, ctx.currentTime);
+                osc.frequency.setValueAtTime(520, ctx.currentTime + 0.15);
+
+                gain.gain.setValueAtTime(0.18, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start();
+                osc.stop(ctx.currentTime + 0.46);
+            } catch (e) {
+                // Fail silently if browser blocks audio before gesture
+            }
+        }
+
+        function formatTimeClock(dateObj) {
+            return dateObj.toLocaleTimeString('en-GB', { hour12: false }) +
+                   '.' + String(dateObj.getMilliseconds()).padStart(3, '0');
+        }
+
+        function formatSecondsMMSS(totalSec) {
+            const mins = Math.floor(totalSec / 60);
+            const secs = totalSec % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        let toastTimeout = null;
+        function showBlockedToast(msg) {
+            const toast = document.getElementById("toast-blocked");
+            const toastText = document.getElementById("toast-blocked-text");
+            toastText.textContent = msg;
+            toast.classList.remove("hidden");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 2600);
+        }
+
+        // =========================================================================
+        // ANTI-CHEATING / PROCTORING ENGINE
+        // =========================================================================
+        function recordViolation(reasonText) {
+            if (!state.examActive || state.examFinished) return;
+
+            // 600ms debounce prevents double-counting when both 'blur' and 'visibilitychange' fire together
+            const nowMs = Date.now();
+            if (nowMs - state.lastViolationTimestampMs < 600) {
+                return;
+            }
+            state.lastViolationTimestampMs = nowMs;
+
+            const strikeNumber = state.violations.length + 1;
+            const formattedTime = formatTimeClock(new Date(nowMs));
+
+            state.violations.push({
+                strike: strikeNumber,
+                timestamp: formattedTime,
+                reason: reasonText
+            });
+
+            playWarningBeep();
+            updateProctoringHUD();
+
+            if (strikeNumber >= MAX_VIOLATIONS) {
+                // Auto-submit immediately on 3rd strike
+                finishExam("Auto-Submitted (3/3 Academic Integrity Violations)");
+            } else {
+                // Show prominent red alert modal
+                document.getElementById("modal-violation-count").textContent = `${strikeNumber} / ${MAX_VIOLATIONS}`;
+                document.getElementById("modal-violation-time").textContent = formattedTime;
+                document.getElementById("modal-violation").classList.remove("hidden");
+            }
+        }
+
+        function updateProctoringHUD() {
+            const count = state.violations.length;
+            const countEl = document.getElementById("hud-violation-count");
+            const badgeEl = document.getElementById("hud-violation-badge");
+            const liveBox = document.getElementById("proctor-live-box");
+
+            countEl.textContent = count;
+
+            if (count === 1) {
+                badgeEl.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-800 text-xs sm:text-sm font-bold transition-colors";
+                liveBox.className = "text-xs text-amber-900 bg-amber-50 border border-amber-300 rounded-xl p-3 flex items-start gap-2.5";
+                liveBox.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-500 mt-1 shrink-0"></span><span><strong>Warning (1/3):</strong> 1 tab/window switch detected. Two more violations will auto-submit your exam.</span>`;
+            } else if (count >= 2) {
+                badgeEl.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 text-xs sm:text-sm font-bold transition-colors";
+                liveBox.className = "text-xs text-rose-900 bg-rose-50 border border-rose-300 rounded-xl p-3 flex items-start gap-2.5";
+                liveBox.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping mt-1 shrink-0"></span><span><strong>CRITICAL WARNING (2/3):</strong> Next tab switch or external app focus will immediately lock & fail integrity check!</span>`;
+            }
+        }
+
+        // Listener 1: Page Visibility API (Tab switch, minimize, mobile app switch)
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden && state.examActive && !state.examFinished) {
+                recordViolation("Tab switched or browser minimized (Page Hidden)");
+            }
+        });
+
+        // Listener 2: Window Focus Loss (Clicking another window, split-screen ChatGPT/Google, Spotlight/Alt+Tab)
+        window.addEventListener("blur", () => {
+            if (state.examActive && !state.examFinished) {
+                recordViolation("Browser window lost focus (Switched to external app/window)");
+            }
+        });
+
+        // Block right-click context menu during active exam
+        document.addEventListener("contextmenu", (e) => {
+            if (state.examActive && !state.examFinished) {
+                e.preventDefault();
+                showBlockedToast("Right-click context menu is disabled during the exam.");
+            }
+        });
+
+        // Block copy, cut, paste events
+        ["copy", "cut", "paste"].forEach((evtName) => {
+            document.addEventListener(evtName, (e) => {
+                if (state.examActive && !state.examFinished) {
+                    e.preventDefault();
+                    showBlockedToast("Copy, cut, and paste are disabled during the exam.");
+                }
+            });
+        });
+
+        // Block developer tools and copy/print/save keyboard shortcuts
+        document.addEventListener("keydown", (e) => {
+            if (!state.examActive || state.examFinished) return;
+
+            const key = e.key.toLowerCase();
+            const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+
+            if (
+                e.key === "F12" ||
+                (isCtrlOrCmd && ["c", "v", "x", "u", "s", "p", "a"].includes(key)) ||
+                (isCtrlOrCmd && e.shiftKey && ["i", "j", "c"].includes(key))
+            ) {
+                e.preventDefault();
+                showBlockedToast("Keyboard shortcuts (Copy/Paste/DevTools) are blocked during the exam.");
+            }
+        });
+
+        // =========================================================================
+        // RENDERING EXAM QUESTIONS & NAVIGATOR
+        // =========================================================================
+        function renderExamInterface() {
+            const listEl = document.getElementById("questions-list");
+            const navEl = document.getElementById("navigator-grid");
+
+            listEl.innerHTML = "";
+            navEl.innerHTML = "";
+
+            const optionLetters = ["A", "B", "C", "D"];
+
+            state.questions.forEach((q, qIdx) => {
+                // 1. Build Question Card
+                const card = document.createElement("div");
+                card.id = `question-card-${qIdx}`;
+                card.className = "bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 scroll-mt-32 transition-all";
+
+                const optionsHTML = q.options.map((optText, optIdx) => {
+                    return `
+                        <label data-q="${qIdx}" data-opt="${optIdx}"
+                            class="option-label flex items-start gap-3.5 p-3.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 cursor-pointer transition-all">
+                            <input type="radio" name="q_${qIdx}" value="${optIdx}" class="mt-1 w-4 h-4 text-indigo-600 border-slate-300 focus:ring-indigo-500 shrink-0">
+                            <span class="text-sm sm:text-base text-slate-800 leading-snug">
+                                <strong class="font-bold text-indigo-900 mr-1.5">${optionLetters[optIdx]}.</strong>${optText}
+                            </span>
+                        </label>
+                    `;
+                }).join("");
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-extrabold">
+                            Question ${q.displayNumber} of ${state.questions.length}
+                        </span>
+                        <span class="text-xs font-semibold text-slate-400">${q.topic}</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-4">
+                        ${q.question}
+                    </h3>
+                    <div class="space-y-2.5">
+                        ${optionsHTML}
+                    </div>
+                `;
+                listEl.appendChild(card);
+
+                // 2. Build Navigator Button
+                const navBtn = document.createElement("button");
+                navBtn.type = "button";
+                navBtn.id = `nav-btn-${qIdx}`;
+                navBtn.textContent = q.displayNumber;
+                navBtn.className = "h-9 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs transition cursor-pointer";
+                navBtn.addEventListener("click", () => {
+                    document.getElementById(`question-card-${qIdx}`).scrollIntoView({ behavior: "smooth", block: "start" });
+                });
+                navEl.appendChild(navBtn);
+            });
+
+            // Attach option selection listeners
+            listEl.querySelectorAll("input[type='radio']").forEach((radio) => {
+                radio.addEventListener("change", (e) => {
+                    const qIdx = parseInt(e.target.name.split("_")[1], 10);
+                    const optIdx = parseInt(e.target.value, 10);
+                    handleOptionSelect(qIdx, optIdx);
+                });
+            });
+        }
+
+        function handleOptionSelect(qIdx, optIdx) {
+            state.answers[qIdx] = optIdx;
+
+            // Highlight selected option label
+            const card = document.getElementById(`question-card-${qIdx}`);
+            card.querySelectorAll(".option-label").forEach((lbl) => {
+                const lOpt = parseInt(lbl.getAttribute("data-opt"), 10);
+                if (lOpt === optIdx) {
+                    lbl.classList.add("border-indigo-600", "bg-indigo-50/80", "ring-1", "ring-indigo-600");
+                    lbl.classList.remove("border-slate-200");
+                } else {
+                    lbl.classList.remove("border-indigo-600", "bg-indigo-50/80", "ring-1", "ring-indigo-600");
+                    lbl.classList.add("border-slate-200");
+                }
+            });
+
+            // Update navigator button styling
+            const navBtn = document.getElementById(`nav-btn-${qIdx}`);
+            navBtn.className = "h-9 rounded-lg border border-indigo-600 bg-indigo-600 text-white font-bold text-xs shadow-sm transition cursor-pointer";
+
+            // Update progress bar
+            const answeredCount = Object.keys(state.answers).length;
+            const total = state.questions.length;
+            const pct = Math.round((answeredCount / total) * 100);
+            document.getElementById("hud-progress-bar").style.width = `${pct}%`;
+            document.getElementById("hud-progress-text").textContent = `${answeredCount} / ${total} Answered`;
+        }
+
+        // =========================================================================
+        // EXAM LIFECYCLE (START, TIMER, FINISH & REPORT)
+        // =========================================================================
+        function startExam(name, id) {
+            state.studentName = name;
+            state.studentId = id;
+            state.questions = prepareExamQuestions();
+            state.answers = {};
+            state.violations = [];
+            state.remainingSeconds = EXAM_DURATION_SECONDS;
+            state.startTimeMs = Date.now();
+            state.examActive = true;
+            state.examFinished = false;
+
+            // Populate HUD
+            document.getElementById("hud-name").textContent = state.studentName;
+            document.getElementById("hud-id").textContent = `Student ID: ${state.studentId}`;
+            document.getElementById("hud-timer").textContent = formatSecondsMMSS(state.remainingSeconds);
+
+            renderExamInterface();
+
+            // Switch screens
+            document.getElementById("screen-register").classList.add("hidden");
+            document.getElementById("screen-exam").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+
+            // Start 1-second countdown timer
+            state.timerInterval = setInterval(() => {
+                if (!state.examActive || state.examFinished) return;
+                state.remainingSeconds--;
+
+                const timerDisplay = document.getElementById("hud-timer");
+                const timerBadge = document.getElementById("hud-timer-badge");
+                timerDisplay.textContent = formatSecondsMMSS(Math.max(0, state.remainingSeconds));
+
+                if (state.remainingSeconds <= 180) {
+                    timerBadge.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 text-xs sm:text-sm font-mono font-bold animate-pulse";
+                }
+
+                if (state.remainingSeconds <= 0) {
+                    finishExam("Auto-Submitted (Time Expired)");
+                }
+            }, 1000);
+        }
+
+        function finishExam(submissionReason) {
+            if (state.examFinished) return;
+            state.examActive = false;
+            state.examFinished = true;
+            clearInterval(state.timerInterval);
+
+            // Hide any open modals
+            document.getElementById("modal-violation").classList.add("hidden");
+            document.getElementById("modal-confirm-submit").classList.add("hidden");
+
+            // Calculate elapsed duration
+            const elapsedSec = Math.min(
+                EXAM_DURATION_SECONDS,
+                Math.max(1, Math.round((Date.now() - state.startTimeMs) / 1000))
+            );
+            const mins = Math.floor(elapsedSec / 60);
+            const secs = elapsedSec % 60;
+            const durationStr = `${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+
+            // Calculate score
+            let correctCount = 0;
+            state.questions.forEach((q, idx) => {
+                if (state.answers[idx] === q.correctIndex) {
+                    correctCount++;
+                }
+            });
+
+            const total = state.questions.length;
+            const percentage = Math.round((correctCount / total) * 100);
+            const tenScale = ((correctCount / total) * 10).toFixed(2);
+            const isFlagged = state.violations.length >= MAX_VIOLATIONS;
+
+            // Populate Result Summary Header
+            document.getElementById("res-name").textContent = state.studentName;
+            document.getElementById("res-id").textContent = `Student ID: ${state.studentId}`;
+            document.getElementById("res-raw-score").textContent = `${correctCount} / ${total}`;
+            document.getElementById("res-percent").textContent = `(${percentage}%)`;
+            document.getElementById("res-ten-scale").textContent = `10-Point Scale: ${tenScale} / 10`;
+            document.getElementById("res-duration").textContent = durationStr;
+            document.getElementById("res-reason").textContent = submissionReason;
+
+            const integrityBox = document.getElementById("res-integrity-box");
+            const integrityBadge = document.getElementById("res-integrity-badge");
+            const violationCountText = document.getElementById("res-violation-count");
+            const headerBanner = document.getElementById("res-header-banner");
+
+            if (isFlagged) {
+                headerBanner.className = "px-6 py-6 sm:px-8 bg-rose-800 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+                integrityBox.className = "p-4 rounded-xl bg-rose-50 border border-rose-300";
+                integrityBadge.className = "text-xs sm:text-sm font-extrabold text-rose-800 mt-1 leading-tight";
+                integrityBadge.textContent = "FLAGGED FOR ACADEMIC INTEGRITY VIOLATION";
+                violationCountText.className = "text-xs font-semibold text-rose-700 mt-1";
+                violationCountText.textContent = `${state.violations.length} / ${MAX_VIOLATIONS} violations recorded`;
+            } else if (state.violations.length > 0) {
+                integrityBox.className = "p-4 rounded-xl bg-amber-50 border border-amber-300";
+                integrityBadge.className = "text-sm font-extrabold text-amber-800 mt-1";
+                integrityBadge.textContent = "WARNING ISSUED";
+                violationCountText.className = "text-xs font-semibold text-amber-700 mt-0.5";
+                violationCountText.textContent = `${state.violations.length} / ${MAX_VIOLATIONS} violations recorded`;
+            } else {
+                integrityBox.className = "p-4 rounded-xl bg-emerald-50 border border-emerald-200";
+                integrityBadge.className = "text-base font-extrabold text-emerald-900 mt-1";
+                integrityBadge.textContent = "CLEAN";
+                violationCountText.className = "text-xs font-medium text-emerald-700 mt-0.5";
+                violationCountText.textContent = "0 violations recorded";
+            }
+
+            // Populate Audit Log Table
+            document.getElementById("audit-badge-count").textContent = `${state.violations.length} Event${state.violations.length === 1 ? '' : 's'}`;
+            if (state.violations.length > 0) {
+                document.getElementById("audit-empty-state").classList.add("hidden");
+                document.getElementById("audit-table-wrapper").classList.remove("hidden");
+                const tbody = document.getElementById("audit-table-body");
+                tbody.innerHTML = state.violations.map(v => `
+                    <tr>
+                        <td class="py-2.5 px-4 font-bold">#${v.strike}</td>
+                        <td class="py-2.5 px-4">${v.timestamp}</td>
+                        <td class="py-2.5 px-4 font-sans">${v.reason}</td>
+                    </tr>
+                `).join("");
+            }
+
+            // Render Detailed Question-by-Question Review
+            renderDetailedReview();
+
+            // Store formatted text report for clipboard copying
+            window.__EXAM_REPORT_TEXT__ = buildTextReport({
+                correctCount,
+                total,
+                percentage,
+                tenScale,
+                durationStr,
+                submissionReason,
+                integrityStatus: isFlagged ? "FLAGGED FOR ACADEMIC INTEGRITY VIOLATION" : (state.violations.length > 0 ? "WARNING ISSUED" : "CLEAN")
+            });
+
+            // Switch to Result Screen
+            document.getElementById("screen-exam").classList.add("hidden");
+            document.getElementById("screen-result").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderDetailedReview() {
+            const reviewContainer = document.getElementById("review-list");
+            const optionLetters = ["A", "B", "C", "D"];
+
+            reviewContainer.innerHTML = state.questions.map((q, idx) => {
+                const userChoice = state.answers[idx];
+                const isCorrect = userChoice === q.correctIndex;
+                const isUnanswered = userChoice === undefined;
+
+                const statusBadge = isCorrect
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">Correct (+1)</span>`
+                    : isUnanswered
+                        ? `<span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-extrabold">Unanswered (0)</span>`
+                        : `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">Incorrect (0)</span>`;
+
+                const optionsMarkup = q.options.map((optText, oIdx) => {
+                    let rowClass = "border-slate-200 bg-slate-50/50 text-slate-700";
+                    let tag = "";
+
+                    if (oIdx === q.correctIndex) {
+                        rowClass = "border-emerald-400 bg-emerald-50 text-emerald-950 font-semibold";
+                        tag = `<span class="ml-auto text-xs font-bold text-emerald-700 shrink-0">✓ Correct Answer</span>`;
+                    } else if (oIdx === userChoice && !isCorrect) {
+                        rowClass = "border-rose-400 bg-rose-50 text-rose-950";
+                        tag = `<span class="ml-auto text-xs font-bold text-rose-700 shrink-0">✗ Your Choice</span>`;
+                    }
+
+                    return `
+                        <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border ${rowClass} text-xs sm:text-sm">
+                            <span><strong>${optionLetters[oIdx]}.</strong> ${optText}</span>
+                            ${tag}
+                        </div>
+                    `;
+                }).join("");
+
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3 print-clean">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold text-indigo-700 uppercase">Question ${q.displayNumber}</span>
+                                <span class="text-xs text-slate-400">• ${q.topic}</span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+                        <p class="text-sm sm:text-base font-bold text-slate-900">${q.question}</p>
+                        <div class="space-y-2 pt-1">
+                            ${optionsMarkup}
+                        </div>
+                        <div class="mt-3 p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs sm:text-sm text-indigo-950">
+                            <strong>Explanation:</strong> ${q.explanation}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function buildTextReport(summary) {
+            const lines = [
+                "====================================================",
+                "CHAPTER 3: SELLING ON THE WEB & M-COMMERCE — EXAM REPORT",
+                "====================================================",
+                `Student Name : ${state.studentName}`,
+                `Student ID   : ${state.studentId}`,
+                `Score        : ${summary.correctCount} / ${summary.total} (${summary.percentage}%)`,
+                `10-Pt Scale  : ${summary.tenScale} / 10`,
+                `Time Taken   : ${summary.durationStr}`,
+                `Submission   : ${summary.submissionReason}`,
+                `Integrity    : ${summary.integrityStatus}`,
+                `Violations   : ${state.violations.length} / ${MAX_VIOLATIONS}`,
+                "----------------------------------------------------"
+            ];
+
+            if (state.violations.length > 0) {
+                lines.push("PROCTORING VIOLATION LOG:");
+                state.violations.forEach(v => {
+                    lines.push(`  - Strike #${v.strike} at ${v.timestamp}: ${v.reason}`);
+                });
+            } else {
+                lines.push("PROCTORING VIOLATION LOG: Clean (0 violations)");
+            }
+            lines.push("====================================================");
+            return lines.join("\n");
+        }
+
+        // =========================================================================
+        // EVENT BINDINGS
+        // =========================================================================
+        document.getElementById("registration-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById("input-fullname").value.trim();
+            const idVal = document.getElementById("input-studentid").value.trim();
+            const agreed = document.getElementById("input-agree").checked;
+            const errBox = document.getElementById("reg-error");
+
+            if (!nameVal || !idVal || !agreed) {
+                errBox.classList.remove("hidden");
+                return;
+            }
+            errBox.classList.add("hidden");
+            startExam(nameVal, idVal);
+        });
+
+        document.getElementById("btn-dismiss-violation").addEventListener("click", () => {
+            document.getElementById("modal-violation").classList.add("hidden");
+        });
+
+        document.getElementById("btn-trigger-submit").addEventListener("click", () => {
+            const answeredCount = Object.keys(state.answers).length;
+            const total = state.questions.length;
+            document.getElementById("modal-submit-info").textContent =
+                `You have answered ${answeredCount} out of ${total} questions. Once submitted, you cannot change your answers.`;
+            document.getElementById("modal-confirm-submit").classList.remove("hidden");
+        });
+
+        document.getElementById("btn-cancel-submit").addEventListener("click", () => {
+            document.getElementById("modal-confirm-submit").classList.add("hidden");
+        });
+
+        document.getElementById("btn-final-submit").addEventListener("click", () => {
+            finishExam("Submitted Manually by Student");
+        });
+
+        document.getElementById("btn-copy-report").addEventListener("click", () => {
+            const textToCopy = window.__EXAM_REPORT_TEXT__ || "";
+            const textarea = document.createElement("textarea");
+            textarea.value = textToCopy;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                const label = document.getElementById("copy-btn-label");
+                label.textContent = "Copied to Clipboard!";
+                setTimeout(() => {
+                    label.textContent = "Copy Result Report";
+                }, 2500);
+            } catch (err) {
+                // Fallback handled silently
+            }
+            document.body.removeChild(textarea);
+        });
+    </script>
+</body>
+</html>
